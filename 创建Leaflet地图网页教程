@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaflet地图示例</title>
+    
+    <!-- 引入Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" 
+          crossorigin=""/>
+    
+    <!-- 引入Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" 
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" 
+            crossorigin=""></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .description {
+            font-size: 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        #map {
+            flex: 1;
+            width: 100%;
+            z-index: 1;
+        }
+        
+        footer {
+            background-color: #34495e;
+            color: white;
+            text-align: center;
+            padding: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .description {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Leaflet地图示例</h1>
+        <p class="description">这是一个使用Leaflet库创建的交互式地图网页。您可以缩放、平移地图，并点击标记点查看详细信息。</p>
+    </header>
+    
+    <div id="map"></div>
+    
+    <footer>
+        <p>© 2023 Leaflet地图示例 | 使用Leaflet v1.9.4创建</p>
+    </footer>
+
+    <script>
+        // 初始化地图
+        const map = L.map('map').setView([25.0330, 121.5654], 13); // 默认定位到台北101
+        
+        // 添加图层
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+        
+        // 添加比例尺控件
+        L.control.scale({metric: true, imperial: false}).addTo(map);
+        
+        // 添加标记点 - 台北101
+        const taipei101 = L.marker([25.0330, 121.5654]).addTo(map);
+        taipei101.bindPopup(`
+            <div style="text-align: center;">
+                <h3>台北101</h3>
+                <p>曾经是世界第一高楼，高509米</p>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Taipei_101_from_%27Xiangshan%27.jpg/320px-Taipei_101_from_%27Xiangshan%27.jpg" 
+                     alt="台北101" style="max-width: 100%; margin-top: 10px; border-radius: 4px;">
+            </div>
+        `);
+        
+        const wego = L.marker([25.1396, 121.5046]).addTo(map);
+        wego.bindPopup(`
+            <div style="text-align: center;">
+                <h3>薇閣中學</h3>
+                <p>AKA北投監獄</p>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Taipei_101_from_%27Xiangshan%27.jpg/320px-Taipei_101_from_%27Xiangshan%27.jpg" 
+                     alt="台北101" style="max-width: 100%; margin-top: 10px; border-radius: 4px;">
+            </div>
+        `);
+        
+        // 添加标记点 - 国立故宫博物院
+        const palaceMuseum = L.marker([25.1024, 121.5485]).addTo(map);
+        palaceMuseum.bindPopup(`
+            <div style="text-align: center;">
+                <h3>国立故宫博物院</h3>
+                <p>拥有世界上最丰富的中华艺术宝藏之一</p>
+            </div>
+        `);
+        
+        // 添加标记点 - 中正纪念堂
+        const chiangMemorial = L.marker([25.0344, 121.5215]).addTo(map);
+        chiangMemorial.bindPopup(`
+            <div style="text-align: center;">
+                <h3>中正纪念堂</h3>
+                <p>为纪念前中华民国总统蒋中正而建造的纪念建筑</p>
+            </div>
+        `);
+        
+        
+        // 添加圆形标记
+        const circle = L.circle([25.0380, 121.5310], {
+            color: 'red',
+            fillColor: '#f03',
+            fillOpacity: 0.2,
+            radius: 1000
+        }).addTo(map);
+        circle.bindPopup("这是一个圆形覆盖区域示例");
+        
+        // 添加多边形标记
+        const polygon = L.polygon([
+            [25.05, 121.50],
+            [25.05, 121.55],
+            [25.02, 121.55]
+        ], {
+            color: 'blue',
+            fillColor: '#30f',
+            fillOpacity: 0.2
+        }).addTo(map);
+        polygon.bindPopup("这是一个多边形覆盖区域示例");
+        
+        // 添加弹出窗口
+        const popup = L.popup()
+            .setLatLng([25.0250, 121.5454])
+            .setContent("这是一个独立的弹出窗口示例！")
+            .openOn(map);
+            
+        // 添加点击地图事件
+        function onMapClick(e) {
+            alert("您点击了地图，位置: " + e.latlng.lat.toFixed(4) + ", " + e.latlng.lng.toFixed(4));
+        }
+        map.on('click', onMapClick);
+        
+		function onMapClick(e) {
+            const LOL = L.marker([e.latlng.lat.toFixed(4), e.latlng.lng.toFixed(4)]).addTo(map);
+
+        }
+        map.on('click', onMapClick);
+        
+    </script>
+</body>
+</html>
+
+
